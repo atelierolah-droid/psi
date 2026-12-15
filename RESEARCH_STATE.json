@@ -1,0 +1,6 @@
+{
+  "version": "0.2-dev",
+  "status": "implementation_pending_ci",
+  "next": "verify CI; document characteristic polynomial and source registry",
+  "empirical_claims_confirmed": 0
+}
