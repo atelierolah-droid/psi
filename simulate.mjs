@@ -1,0 +1,26 @@
+import {generate,summarize} from './pebbles.mjs';
+import assert from 'node:assert/strict';
+const result={};
+for(let i=0;i<10000;i++){
+  const seed=Math.imul(i+1,2654435761)>>>0;
+  const {arm,d}=generate(seed);
+  assert.deepEqual(d,generate(seed).d);
+  assert.equal(new Set(d).size,arm==='continuous'?36:6);
+  assert(d.every(x=>x>=12&&x<=60));
+  assert.equal(summarize(d,d.map(()=>0)).ratio,null);
+  assert.throws(()=>summarize(d,[]));
+  if(arm!=='continuous')continue;
+  for(let k=4;k<=8;k++){
+    const labels=d.map(v=>Math.floor(k*Math.log(v/12)/Math.log(5)));
+    const a=summarize(d,labels);
+    if(a.centers.length!==k)continue;
+    const b=summarize(d.map(v=>v*3),labels.map(x=>k-x));
+    assert(Math.abs(a.ratio-b.ratio)<1e-12);
+    const row=result[k]??={n:0,nearPsi:0,near43:0,both:0};
+    const psi=Math.abs(a.ratio/1.324717957244746-1)<=.01;
+    const four=Math.abs(a.ratio/(4/3)-1)<=.01;
+    row.n++;row.nearPsi+=psi;row.near43+=four;row.both+=psi&&four;
+  }
+}
+assert(Object.values(result).every(r=>r.n>3000));
+console.log('SIMULATION',JSON.stringify(result));
