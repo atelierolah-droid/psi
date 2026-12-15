@@ -1,0 +1,14 @@
+name: Perception audit
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -v
+      - name: Audit live GitHub Pages
+        run: |
+          curl -sSL --max-time 25 -w '%{http_code}' https://atelierolah-droid.github.io/psi/ -o /tmp/live.html
+          grep -oE 'V0\.[0-9]+\.[0-9]+' /tmp/live.html | head
