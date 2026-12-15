@@ -1,0 +1,19 @@
+{
+  "edges": [
+    [
+      "P008",
+      "motivates",
+      "E006"
+    ],
+    [
+      "E006",
+      "contradicts",
+      "H004"
+    ],
+    [
+      "E006",
+      "does_not_test",
+      "H003"
+    ]
+  ]
+}

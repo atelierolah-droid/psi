@@ -54,5 +54,18 @@
     "author": "Gérard Cordonnier",
     "topic": "plastic number history",
     "status": "pending_primary_text_verification"
+  },
+  {
+    "id": "P008",
+    "url": "https://mediatum.ub.tum.de/doc/601007/601007.pdf#page=62",
+    "note": "Footnote 59 mentions 36 pebbles. Indexed secondary text.",
+    "status": "secondary_only",
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "P009",
+    "url": "https://domhansvanderlaan.nl/theory-practice/theory/the-plastic-number-series-8/",
+    "status": "context_only",
+    "checked": "2026-12-16"
   }
 ]

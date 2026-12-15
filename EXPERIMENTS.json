@@ -1,0 +1,64 @@
+[
+  {
+    "id": "E006",
+    "date": "2026-12-16",
+    "kind": "synthetic",
+    "humanSessions": 0,
+    "run": 49677621706,
+    "source": "5a3ad03f9ba1126958873e8eb9108b1b2aefdb7a",
+    "method": "research/006-pebbles.md",
+    "bins": {
+      "4": {
+        "n": 4995,
+        "nearPsi": 0,
+        "near43": 0,
+        "both": 0
+      },
+      "5": {
+        "n": 4986,
+        "nearPsi": 62,
+        "near43": 173,
+        "both": 58
+      },
+      "6": {
+        "n": 4953,
+        "nearPsi": 1803,
+        "near43": 794,
+        "both": 753
+      },
+      "7": {
+        "n": 4856,
+        "nearPsi": 0,
+        "near43": 0,
+        "both": 0
+      },
+      "8": {
+        "n": 4652,
+        "nearPsi": 0,
+        "near43": 0,
+        "both": 0
+      }
+    },
+    "spans": {
+      "4": {
+        "eligible": 4953,
+        "nearPsi": 0,
+        "near43": 0,
+        "both": 0
+      },
+      "5": {
+        "eligible": 4953,
+        "nearPsi": 1803,
+        "near43": 794,
+        "both": 753
+      },
+      "6": {
+        "eligible": 4953,
+        "nearPsi": 1183,
+        "near43": 2162,
+        "both": 1076
+      }
+    },
+    "limitation": "Exploratory paired transformations. Overlapping tolerances. No inference about human observers."
+  }
+]

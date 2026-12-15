@@ -11,5 +11,17 @@
     "claim": "Natural branching independently selects logarithmic contraction exponents 2 and 3",
     "status": "insufficient_data",
     "protocol": "research/002-branching.md"
+  },
+  {
+    "id": "H003",
+    "claim": "Human sorting favors ψ over 4/3 across stimulus spans",
+    "status": "insufficient_data",
+    "protocol": "research/006-pebbles.md"
+  },
+  {
+    "id": "H004",
+    "claim": "Six-bin simulation ranks ψ and 4/3 identically across spans 5 and 6",
+    "status": "refuted_in_simulation",
+    "evidence": "E006"
   }
 ]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "EV006",
+    "hypothesis": "H004",
+    "experiment": "E006",
+    "source": "simulate.mjs",
+    "derivation": "research/006-pebbles.md",
+    "verified": "2026-12-16",
+    "scope": "simulation only",
+    "status": "ranking reversed"
+  }
+]
