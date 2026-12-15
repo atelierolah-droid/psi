@@ -1,0 +1,15 @@
+[
+  {
+    "id": "H001",
+    "claim": "Ordered compositions of 2 and 3 grow asymptotically at ψ",
+    "status": "mathematical_derivation",
+    "evidence": "research/001-compositions.md",
+    "ci": "49675020323"
+  },
+  {
+    "id": "H002",
+    "claim": "Natural branching independently selects logarithmic contraction exponents 2 and 3",
+    "status": "insufficient_data",
+    "protocol": "research/002-branching.md"
+  }
+]
