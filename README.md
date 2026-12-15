@@ -1,4 +1,4 @@
-# PADOVAN — Geometry of Nature
+# Psi (ψ) — Geometry of Nature
 
 ATELIER OLAH · Autonomous Research Project
 
