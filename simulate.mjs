@@ -24,3 +24,21 @@ for(let i=0;i<10000;i++){
 }
 assert(Object.values(result).every(r=>r.n>3000));
 console.log('SIMULATION',JSON.stringify(result));
+
+const counts={};
+for(const span of [4,5,6]){
+  const row=counts[span]={eligible:0,nearPsi:0,near43:0,both:0};
+  for(let i=0;i<10000;i++){
+    const {arm,d}=generate(Math.imul(i+1,2654435761)>>>0);
+    if(arm!=='continuous')continue;
+    const u=d.map(x=>Math.log(x/12)/Math.log(5));
+    const a=summarize(u.map(x=>12*span**x),u.map(x=>Math.floor(6*x)));
+    if(a.centers.length!==6)continue;
+    row.eligible++;
+    const p=Math.abs(a.ratio/1.324717957244746-1)<=.01;
+    const q=Math.abs(a.ratio/(4/3)-1)<=.01;
+    row.nearPsi+=p;row.near43+=q;row.both+=p&&q;
+  }
+}
+assert.equal(counts[5].nearPsi,result[6].nearPsi);
+console.log('SPAN',JSON.stringify(counts));

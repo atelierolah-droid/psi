@@ -13,22 +13,15 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.56.1
           python3 -m http.server 8090 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
           node smoke.mjs
-  check-pages:
+  live:
+    if: github.ref == 'refs/heads/main'
     needs: audit
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
     steps:
-      - name: Check Pages and enable main root if absent
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify published release
         run: |
-          endpoint=repos/atelierolah-droid/psi/pages
-          if ! gh api "$endpoint" --jq '[.html_url,.status,.build_type,.source]' 2>err; then
-            cat err
-            grep -q 'HTTP 404' err || exit 1
-            gh api -X POST "$endpoint" -f 'source[branch]=main' -f 'source[path]=/' --jq .html_url
-          fi
-          curl -sSL -w 'LIVE %{http_code}\n' https://atelierolah-droid.github.io/psi/ -o /tmp/live.html
-          grep -oE 'V0\.[0-9]+\.[0-9]+' /tmp/live.html | head
+          for page in index.html study.html; do
+            curl -fsSL --retry 2 --max-time 25 "https://atelierolah-droid.github.io/psi/$page" -o "/tmp/$page"
+          done
+          grep -q 'V0.3.2' /tmp/index.html
+          grep -q 'study.mjs' /tmp/study.html
