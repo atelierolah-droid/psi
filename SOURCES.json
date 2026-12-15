@@ -1,0 +1,58 @@
+[
+  {
+    "id": "P001",
+    "author": "Richard Padovan",
+    "title": "Proportion: Science, Philosophy, Architecture",
+    "year": 1999,
+    "isbn": "9780419227809",
+    "url": "https://www.routledge.com/x/x/p/book/9780419227809",
+    "status": "publisher_metadata_verified"
+  },
+  {
+    "id": "P002",
+    "author": "Richard Padovan",
+    "title": "Proportion: Science, Philosophy, Architecture",
+    "url": "https://api.pageplace.de/preview/DT0400.9781135811112_A24930974/preview-9781135811112_A24930974.pdf",
+    "status": "partial_primary_text_verified",
+    "pdf_pages": [
+      2,
+      16,
+      28,
+      29
+    ],
+    "note": "Preface and introduction distinguish perceptual ordering from inherent natural order. Full text and page 135 not verified."
+  },
+  {
+    "id": "P003",
+    "author": "Richard Padovan",
+    "title": "Dom Hans van der Laan: Modern Primitive",
+    "year": 1994,
+    "status": "bibliographic_reference_verified_via_P002"
+  },
+  {
+    "id": "P004",
+    "author": "Hans van der Laan",
+    "translator": "Richard Padovan",
+    "title": "Architectonic Space",
+    "year": 1983,
+    "status": "bibliographic_reference_verified_via_P002"
+  },
+  {
+    "id": "P005",
+    "author": "Florin Munteanu",
+    "title": "Semințe pentru altă lume",
+    "status": "pending_primary_text_verification"
+  },
+  {
+    "id": "P006",
+    "author": "Cristian Ioana",
+    "topic": "platinum number",
+    "status": "pending_primary_text_verification"
+  },
+  {
+    "id": "P007",
+    "author": "Gérard Cordonnier",
+    "topic": "plastic number history",
+    "status": "pending_primary_text_verification"
+  }
+]
