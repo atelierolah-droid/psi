@@ -9,7 +9,26 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -v
       - run: node simulate.mjs
-      - name: Check Pages configuration
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          python3 -m http.server 8090 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          node smoke.mjs
+  check-pages:
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - name: Check Pages and enable main root if absent
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api repos/atelierolah-droid/psi/pages --jq '[.html_url,.status,.build_type]' || echo 'Pages configuration inaccessible'
+        run: |
+          endpoint=repos/atelierolah-droid/psi/pages
+          if ! gh api "$endpoint" --jq '[.html_url,.status,.build_type,.source]' 2>err; then
+            cat err
+            grep -q 'HTTP 404' err || exit 1
+            gh api -X POST "$endpoint" -f 'source[branch]=main' -f 'source[path]=/' --jq .html_url
+          fi
+          curl -sSL -w 'LIVE %{http_code}\n' https://atelierolah-droid.github.io/psi/ -o /tmp/live.html
+          grep -oE 'V0\.[0-9]+\.[0-9]+' /tmp/live.html | head
