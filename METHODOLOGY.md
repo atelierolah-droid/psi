@@ -3,3 +3,6 @@ Separate mathematical proof, numerical verification, simulation and empirical ev
 
 
 [Sorting protocol and simulation exclusions](research/006-pebbles.md). One percent is an illustrative tolerance only. Never count overlapping hits as exclusive classifications.
+
+## 0.3.3 · 2026-12-16
+[Display sensitivity](research/007-display.md). Randomized spans, local layout export, paired pixel test. H005 refuted in simulation. No human evidence. Next study should separate discrimination from free sorting.

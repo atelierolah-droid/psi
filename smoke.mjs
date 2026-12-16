@@ -28,6 +28,7 @@ try{
   assert.equal(data.geometry.layoutCSS.length,36);
   assert(data.geometry.layoutCSS.every((w,i)=>w>0&&Math.abs(w-data.d[i])<0.02));
   assert.equal(data.labels.length,36);
+  assert.equal(typeof data.rounding.changed,'boolean');
   assert.deepEqual(errors,[]);
   console.log('UI OK',width);
   await p.close();

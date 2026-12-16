@@ -39,3 +39,15 @@ export function pilot(seed){
   const d=trial.d.map(x=>60*span**(Math.log(x/12)/Math.log(5)-1));
   return {...trial,span,d};
 }
+
+export function sensitivity(widths,labels,dpr){
+  if(!(Number.isFinite(dpr)&&dpr>0))throw Error('invalid pixel ratio');
+  function direction(d){
+    const s=summarize(d,labels);
+    if(s.ratio===null)return null;
+    const diff=Math.log(s.ratio)-Math.log(Math.sqrt(1.324717957244746*4/3));
+    return Math.abs(diff)<1e-12?0:Math.sign(diff);
+  }
+  const nominal=direction(widths),rounded=direction(widths.map(x=>Math.round(x*dpr)/dpr));
+  return {nominal,rounded,changed:nominal!==rounded};
+}

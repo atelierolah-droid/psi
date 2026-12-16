@@ -60,5 +60,86 @@
       }
     },
     "limitation": "Exploratory paired transformations. Overlapping tolerances. No inference about human observers."
+  },
+  {
+    "id": "E007",
+    "date": "2026-12-16",
+    "method": "research/007-display.md",
+    "run": 49679429333,
+    "humanSessions": 0,
+    "results": [
+      {
+        "span": 4,
+        "dpr": 1,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 0,
+        "to43": 0
+      },
+      {
+        "span": 4,
+        "dpr": 2,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 0,
+        "to43": 0
+      },
+      {
+        "span": 4,
+        "dpr": 3,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 0,
+        "to43": 0
+      },
+      {
+        "span": 5,
+        "dpr": 1,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 107,
+        "to43": 301
+      },
+      {
+        "span": 5,
+        "dpr": 2,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 63,
+        "to43": 112
+      },
+      {
+        "span": 5,
+        "dpr": 3,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 44,
+        "to43": 80
+      },
+      {
+        "span": 6,
+        "dpr": 1,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 215,
+        "to43": 334
+      },
+      {
+        "span": 6,
+        "dpr": 2,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 175,
+        "to43": 139
+      },
+      {
+        "span": 6,
+        "dpr": 3,
+        "eligible": 19821,
+        "ties": 0,
+        "toPsi": 82,
+        "to43": 95
+      }
+    ]
   }
 ]

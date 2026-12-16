@@ -1,8 +1,8 @@
 {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "date": "2026-12-16",
   "empirical_claims_confirmed": 0,
-  "validated_run": 49677621706,
+  "simulationRun": 49679429333,
   "publication": "check main live job",
-  "next": "Range-randomized pilot, resolution calibration and independent observer protocol"
+  "next": "Independent discrimination task with randomized comparison sides and predeclared thresholds"
 }

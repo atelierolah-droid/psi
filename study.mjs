@@ -1,4 +1,4 @@
-import {pilot,summarize} from './pebbles.mjs';
+import {pilot,summarize,sensitivity} from './pebbles.mjs';
 const $=id=>document.getElementById(id);
 let en=navigator.language.startsWith('en'),active=0,labels=Array(36).fill(null),locked=false;
 const t=(ro,english)=>en?english:ro;
@@ -46,17 +46,19 @@ function report(){
   $('tools').hidden=$('grid').hidden=$('help').hidden=true;
   $('title').textContent=t('Rezultatul grupării','Grouping results');
   const s=summarize(trial.d,labels),out=$('report');out.hidden=false;
+  const rounding=sensitivity(trial.d,labels,geometry.dpr);
   const fmt=x=>x.toLocaleString(en?'en':'ro',{maximumFractionDigits:5});
   out.innerHTML='<p>'+t('Grupe','Groups')+' · '+s.centers.length+' / '+t('Stimul','Stimulus')+' · '+trial.arm+' · '+trial.span+':1</p>'+
     (s.ratio===null?t('O singură grupă nu permite estimarea unui raport.','One group gives no ratio.'):
     '<h2>'+t('Raport mediu geometric','Geometric mean ratio')+' · '+fmt(s.ratio)+'</h2><p>'+t('Rapoarte între centre consecutive','Adjacent center ratios')+' · '+s.gaps.map(x=>fmt(Math.exp(x))).join(' / ')+'</p><table><tr><th>'+t('Model','Model')+'</th><th>'+t('Raport','Ratio')+'</th><th>RMS (log)</th></tr>'+s.errors.map(x=>'<tr><td>'+x.name+'</td><td>'+fmt(x.value)+'</td><td>'+fmt(x.rms)+'</td></tr>').join('')+'</table>')+
     (s.gaps.length?'<p>'+t('Dispersia distanțelor (σ log)','Gap dispersion (log SD)')+' · '+fmt(Math.sqrt(s.gaps.reduce((q,x)=>q+(x-Math.log(s.ratio))**2,0)/s.gaps.length))+'</p>':'')+
+    (s.ratio!==null?'<p><strong>'+t('Test de rotunjire','Rounding check')+'</strong> · '+(rounding.changed?t('Clasamentul ψ și 4:3 se schimbă la rotunjirea simulată. Rezultat neconcludent.','Simulated rounding changes the ranking of ψ and 4:3. Inconclusive.'):t('Clasament stabil în acest scenariu. Precizia perceptivă rămâne necunoscută.','Ranking unchanged in this scenario. Perceptual precision remains unknown.'))+'</p>':'')+
     '<p>'+t('Eroarea RMS compară distanțele logaritmice dintre centrele geometrice ordonate cu fiecare model. Plaja și numărul grupelor pot determina media. O sesiune nu validează o constantă perceptivă sau fizică.','RMS compares log gaps between sorted geometric centers with each model. Range and group count can determine the mean. One session cannot establish a perceptual or physical constant.')+'</p>'+
     '<div class="bar"><button id="export">Export JSON</button><button id="again">'+t('Reia','Restart')+'</button><a href="./">'+t('Proiect','Project')+'</a></div>';
   $('again').onclick=()=>location.reload();
   $('export').onclick=()=>{
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.3.3',geometry,unit:'CSS px',...trial,labels,...s},null,2)],{type:'application/json'}));
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.3.3',geometry,rounding,unit:'CSS px',...trial,labels,...s},null,2)],{type:'application/json'}));
     a.download='grouping-'+trial.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
 }

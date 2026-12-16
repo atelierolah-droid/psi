@@ -42,3 +42,13 @@ for(const span of [4,5,6]){
 }
 assert.equal(counts[5].nearPsi,result[6].nearPsi);
 console.log('SPAN',JSON.stringify(counts));
+
+import {pilot,sensitivity} from './pebbles.mjs';
+const arms=new Set();
+for(let i=0;i<1000;i++){
+  const p=pilot(Math.imul(i,2654435761)>>>0);
+  arms.add(p.arm+p.span);
+  assert(p.d.every(x=>x>=60/p.span-1e-8 && x<=60+1e-8));
+}
+assert.equal(arms.size,6);
+assert(sensitivity(Array.from({length:36},(_,i)=>i<18?12:15.9),Array.from({length:36},(_,i)=>+(i>=18)),1).changed);

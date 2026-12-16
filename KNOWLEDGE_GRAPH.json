@@ -14,6 +14,16 @@
       "E006",
       "does_not_test",
       "H003"
+    ],
+    [
+      "E007",
+      "contradicts",
+      "H005"
+    ],
+    [
+      "E007",
+      "does_not_test",
+      "H003"
     ]
   ]
 }

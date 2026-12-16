@@ -23,5 +23,11 @@
     "claim": "Six-bin simulation ranks ψ and 4/3 identically across spans 5 and 6",
     "status": "refuted_in_simulation",
     "evidence": "E006"
+  },
+  {
+    "id": "H005",
+    "claim": "Rounding preserves rankings for all simulated partitions",
+    "status": "refuted_in_simulation",
+    "evidence": "E007"
   }
 ]

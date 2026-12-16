@@ -8,5 +8,14 @@
     "verified": "2026-12-16",
     "scope": "simulation only",
     "status": "ranking reversed"
+  },
+  {
+    "id": "EV007",
+    "experiment": "E007",
+    "hypothesis": "H005",
+    "method": "research/007-display.md",
+    "source": "display_audit.py",
+    "verified": "2026-12-16",
+    "scope": "simulation only"
   }
 ]
