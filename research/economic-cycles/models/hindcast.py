@@ -14,7 +14,7 @@ def predict(y):
     slope=sum((r-m)*s for r,s in zip(u,v))/sum((r-m)**2 for r in u)
     return dict(persistence=last,ar1=st.mean(v)+slope*(last-m),
         psi=last+(p-1)*(last-prior),third=last+(last-prior)/3,
-        smooth=a*last+(1-a)*prior,equal=(last+prior)/2,
+        smooth=a*last+(1-a)*prior,equal=(last+prior)/2,w60=.6*last+.4*prior,w70=.7*last+.3*prior,w75=.75*last+.25*prior,
         padovan=a*prior+(1-a)*y[-3])
 loss=[]
 for i in range(120,len(x)):
@@ -24,8 +24,8 @@ def metrics(rows):
 print('RESULT',data[120][0],len(loss),metrics(loss))
 for start in (0,43,86):print('PERIOD',data[120+start][0],metrics(loss[start:start+43]))
 rng=random.Random(161226)
-for control in ['persistence','ar1','third']:
-    d=[abs(r['psi'])-abs(r[control]) for r in loss]
+for control in ['persistence','ar1','equal','w60','w70','w75']:
+    d=[abs(r['smooth'])-abs(r[control]) for r in loss]
     n=len(d)
     draws=sorted(st.fmean([d[(s+j)%n] for s in rng.choices(range(n),k=11) for j in range(12)][:n]) for _ in range(10000))
     print('DELTA',control,st.mean(d),draws[249],draws[9749])
