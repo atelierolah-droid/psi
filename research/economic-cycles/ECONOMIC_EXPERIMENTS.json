@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ECO-A",
+    "protocol": "49b99cda260eb686d62266e4679c0b701b1ba153",
+    "commit": "fb8d419f5eb0e457355c04724617277568ee5710",
+    "run": 49683574612,
+    "seed": 160126,
+    "nPerModel": 10000,
+    "models": [
+      "logit",
+      "log"
+    ]
+  },
+  {
+    "id": "ECO-B",
+    "commit": "7c0ce4f2d7318605664f746a204e7bdf10816e8e",
+    "run": 49683922541,
+    "seed": 160126,
+    "nPerModel": 10000,
+    "models": [
+      "logit",
+      "log",
+      "grid"
+    ],
+    "paired": true,
+    "exploratoryAmendment": true
+  }
+]

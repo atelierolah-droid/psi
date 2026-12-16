@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "asOf": "2026-12-16",
+  "exploratory": true,
+  "independentValidation": false,
+  "forecast": false,
+  "source": "6829a3528fda9633e6a76651fe3585a6fa907259",
+  "protocol": "49b99cda260eb686d62266e4679c0b701b1ba153",
+  "firstRun": 49683574612,
+  "gridRun": 49683922541
+}

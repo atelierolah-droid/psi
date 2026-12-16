@@ -2,51 +2,71 @@
   {
     "id": "ECO-001",
     "claim": "Duratele ciclurilor economice prezintă o concentrare în jurul lui ψ.",
-    "status": "Date insuficiente"
+    "status": "Neconfirmat",
+    "question": "Cycle durations",
+    "en": "Unconfirmed"
   },
   {
     "id": "ECO-002",
     "claim": "Raporturile amplitudinilor succesive sunt asociate lui ψ.",
-    "status": "Date insuficiente"
+    "status": "Neconfirmat",
+    "question": "Successive amplitudes",
+    "en": "Unconfirmed"
   },
   {
     "id": "ECO-003",
     "claim": "Frecvențele dominante prezintă raporturi asociate lui ψ.",
-    "status": "Date insuficiente"
+    "status": "Date insuficiente",
+    "question": "Spectral ratios",
+    "en": "Insufficient data"
   },
   {
     "id": "ECO-004",
     "claim": "Structurile recursive Padovan apar independent în datele economice.",
-    "status": "Date insuficiente"
+    "status": "Date insuficiente",
+    "question": "Padovan recurrence",
+    "en": "Insufficient data"
   },
   {
     "id": "ECO-005",
     "claim": "Înaintea crizelor există o accelerare temporală asociată lui ψ.",
-    "status": "Date insuficiente"
+    "status": "Date insuficiente",
+    "question": "Pre-crisis acceleration",
+    "en": "Insufficient data"
   },
   {
     "id": "ECO-006",
     "claim": "Factorii de scalare fractală prezintă o preferință pentru ψ.",
-    "status": "Date insuficiente"
+    "status": "Date insuficiente",
+    "question": "Fractal scaling",
+    "en": "Insufficient data"
   },
   {
     "id": "ECO-007",
     "claim": "ψ oferă informație predictivă suplimentară față de modelele econometrice standard.",
-    "status": "Date insuficiente"
+    "status": "Date insuficiente",
+    "question": "Predictive gain",
+    "en": "Insufficient data"
   },
   {
     "id": "ECO-008",
     "claim": "Relația dintre acumularea și disiparea stresului economic respectă structuri asociate lui ψ.",
-    "status": "Date insuficiente"
+    "status": "Neconfirmat",
+    "question": "Rise and fall durations",
+    "en": "Unconfirmed"
   },
   {
     "id": "ECO-009",
     "claim": "Interacțiunea dintre trei mecanisme economice produce spontan o structură caracteristică Padovan.",
-    "status": "Date insuficiente"
+    "status": "Date insuficiente",
+    "question": "Three-channel dynamics",
+    "en": "Insufficient data"
   },
   {
     "id": "ECO-010",
     "claim": "Proximitatea observată față de ψ poate fi explicată prin hazard și selecție multiplă.",
-    "status": "Date insuficiente"
+    "status": "Coincidență numerică",
+    "question": "Multiple search and coincidence",
+    "en": "Numerical coincidence"
   }
 ]

@@ -20,3 +20,26 @@ jobs:
         with:
           name: economic-cycle-results
           path: research/economic-cycles/computed.json
+      - name: Verify published research data
+        run: python tests/check_snapshot.py
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          python3 -m http.server 8111 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          export URL=http://127.0.0.1:8111/research/economic-cycles/
+          node research/economic-cycles/tests/browser.mjs
+      - name: Verify public laboratory
+        if: github.ref == 'refs/heads/main'
+        run: |
+          export URL=https://atelierolah-droid.github.io/psi/research/economic-cycles/
+          for try in {1..20}; do
+            if curl -fsSL --max-time 10 "${URL}?v=${GITHUB_SHA}" | grep -q 'Economic Cycles Laboratory'; then
+              node research/economic-cycles/tests/browser.mjs
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
