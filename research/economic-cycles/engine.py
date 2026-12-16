@@ -70,6 +70,7 @@ def spectrum():
 
 def run():
     validate()
+    np.testing.assert_allclose(x*2196/25,np.rint(x*2196/25),atol=1e-8,rtol=0)
     r=ratios(x)
     out={}
     for name,q in controls.items():
@@ -79,16 +80,17 @@ def run():
     result=dict(targets=out,top=[[int(ii[j]),int(jj[j]),r[j]] for j in np.argsort(abs(r/psi-1))[:3]],cycles=cycles(x),highs=extrema(x,6),lows=extrema(-x,6),spectrum=spectrum(),windows={w:len(cycles(x,w)) for w in [3,6,9,12]})
     observed=stats(result['cycles'])
     result['cycleTests']=[]
-    for kind in ['logit','log']:
+    for kind in ['logit','log','grid']:
         rng=np.random.default_rng(160126)
         errors=[];metrics=[]
-        for v in surrogate(x,rng,10000,kind):
+        for v in surrogate(x,rng,10000,'logit' if kind=='grid' else kind):
+            if kind=='grid':v=np.maximum(1,np.rint(v*2196/25))*25/2196
             a=np.sort(ratios(v))
             j=np.searchsorted(a,targets)
             errors.append(np.minimum(abs(a[np.maximum(0,j-1)]/targets-1),abs(a[np.minimum(len(a)-1,j)]/targets-1)))
             if kind=='logit':metrics.append(stats(cycles(v)))
         for rec,col in zip(out.values(),np.array(errors).T):
-            rec[kind]=test_tail(col,rec['error'],len(controls))
+            rec[kind]=test_tail(col,rec['error']+1e-12,len(controls))
         if metrics:
             for label,t,col in zip(['duration','amplitude','riseFall'],observed,np.array(metrics).T):
                 result['cycleTests'].append(dict(metric=label,error=t,**test_tail(col,t,3)))
