@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>În interiorul lui ψ | Geometry of Nature</title>
+<meta name="description" content="Un zbor 3D printr-o volumetrie autosimilară, generată cu numărul plastic ψ.">
+<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embedded");</script>
+<style>
+:root{color-scheme:dark;--ink:#f2eade;--dull:#bdb2a4;--line:#4a3c30;--warm:#e8bc83;background:#151411;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,48px)}
+a{color:var(--warm);text-underline-offset:.2em}h1,p{margin:0}h1{font:400 clamp(38px,7vw,85px)/1.01 Georgia,serif;letter-spacing:-.043em;margin:.2em 0 .24em}
+.kicker,.stamp,.scale,.plate{font:12px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.kicker,.scale,.plate{color:var(--warm)}.back{display:inline-block;margin-bottom:26px}
+.intro{color:var(--dull);max-width:54ch;margin-bottom:24px}.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px 8px 0 0;background:#100e0d;height:clamp(360px,59vw,685px)}
+canvas{display:block;width:100%;height:100%}.stamp{position:absolute;left:16px;top:15px;z-index:1;pointer-events:none;color:#f2d3ab;background:#171312e8;padding:7px 10px;border:1px solid #9a755159;border-radius:4px}.plate{position:absolute;bottom:15px;right:15px;pointer-events:none;padding:5px 8px;background:#171312e8;border-radius:3px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:12px;background:#211c17}
+button,select{font:inherit;color:var(--ink);border:1px solid #75614e;border-radius:5px;background:#2d251e;min-height:44px;padding:8px 13px}button{cursor:pointer}button:hover,select:hover{background:#453426}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ffe4ba;outline-offset:3px}
+#toggle{min-width:120px;color:#1b130f;background:#e8bc83;border-color:#e8bc83}#toggle:hover{background:#f7d1a0}.rate{display:inline-flex;align-items:center;gap:8px;color:var(--dull)}.scale{margin-left:auto;white-space:nowrap}.notes{max-width:70ch;color:var(--dull);margin-top:20px}.notes p+p{margin-top:8px}.notes strong{color:var(--ink)}
+.embedded main{max-width:none;padding:0}.embedded .standalone{display:none}.embedded .scene{height:clamp(345px,calc(100vh - 100px),535px)}
+@media(max-width:520px){.stamp,.plate{font-size:10px;letter-spacing:.09em}.stamp{left:10px;top:10px}.plate{bottom:10px;right:10px}.scale{margin-left:0;flex-basis:100%}.controls{gap:8px;padding:9px}.rate{font-size:14px}.embedded .scene{height:clamp(320px,calc(100vh - 128px),490px)}}
+@media(max-width:300px){.embedded .scene{height:clamp(310px,calc(100vh - 158px),465px)}}
+</style>
+</head>
+<body>
+<main>
+<header class="standalone">
+<a class="back" href="./#volumetrie">← Înapoi la Psi</a>
+<p class="kicker">Atelier Olah / Laborator vizual</p>
+<h1>În interiorul lui ψ</h1>
+<p class="intro">O galerie fără ultimă cameră. Treci printr-un portal și regăsești același volum, la o scară mai mică.</p>
+</header>
+<div class="scene">
+<canvas id="view" role="img" aria-label="Perspectivă 3D: cadre pătrate groase, din ce în ce mai mici, răsucite în jurul unei axe luminoase. Camera trece prin deschiderile lor.">Zbor printr-o succesiune de portaluri autosimilare. Fiecare portal este mai mic în raportul 1/ψ.</canvas>
+<span class="stamp" aria-hidden="true">Ψ / Galerie recursivă</span><span class="plate" aria-hidden="true">Perspectivă · 01</span>
+</div>
+<div class="controls" aria-label="Comenzi zbor 3D">
+<button id="toggle" type="button" disabled>Pornește</button><button id="restart" type="button" disabled>Reia</button>
+<label class="rate" for="rate">Viteză <select id="rate" disabled><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<span class="scale">1/ψ = 0,754877…</span>
+</div>
+<p id="unavailable" hidden>Browserul nu poate afișa această animație.</p>
+<noscript><p>Activează JavaScript pentru a porni zborul 3D.</p></noscript>
+<section class="notes standalone" aria-label="Construcția geometrică">
+<p><strong>Regula:</strong> la fiecare treaptă, lățimea, înălțimea, grosimea și distanța până la portalul următor sunt împărțite la ψ. Volumul materialului fiecărui portal devine 1/ψ³ din cel anterior.</p>
+<p>Rotația de 18° este o alegere vizuală, nu o proprietate a lui ψ. Construcția se poate continua matematic fără ultimă treaptă. Pentru ca zborul să nu se oprească, camera își schimbă unitatea de măsură la fiecare treaptă, fără să sară înapoi în imagine.</p>
+</section>
+</main>
+<script>
+(() => {
+"use strict";
+const psi = 1.324717957244746, ratio = 1 / psi, angle = Math.PI / 10;
+const canvas = document.querySelector("#view"), scene = canvas.parentElement;
+const toggle = document.querySelector("#toggle"), restart = document.querySelector("#restart"), rate = document.querySelector("#rate");
+const g = canvas.getContext("2d", {alpha:false});
+if (!g) { document.querySelector("#unavailable").hidden=false; return; }
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const corners = [[-1,-1],[1,-1],[1,1],[-1,1]];
+const fronts = [[155,99,63],[181,124,80],[204,147,98],[163,104,68]];
+const inner = [[59,41,33],[95,63,45],[216,158,105],[137,94,64]];
+const outer = [[45,32,28],[76,52,39],[102,69,46],[67,45,34]];
+const shadow = [19,15,14], near=.12, initial=.29;
+let w=0,h=0,phase=initial,stamp=null,frame=0,visible=false,playing=!motion.matches;
+function clipped(poly) {
+  const result=[];
+  for(let i=0;i<poly.length;i++) {
+    const a=poly[i], b=poly[(i+1)%poly.length], ia=a[2]>=near, ib=b[2]>=near;
+    if(ia) result.push(a);
+    if(ia!==ib) {
+      const t=(near-a[2])/(b[2]-a[2]);
+      result.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),near]);
+    }
+  }
+  return result;
+}
+function draw() {
+  if(!w||!h) return;
+  const focal=Math.min(h*.89,w*1.12), cx=w*.5, cy=h*.51;
+  const lens=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.68);
+  lens.addColorStop(0,"#906344");lens.addColorStop(.075,"#55382a");lens.addColorStop(.24,"#2b1d18");lens.addColorStop(.64,"#15100e");lens.addColorStop(1,"#0e0c0b");
+  g.fillStyle=lens;g.fillRect(0,0,w,h);
+  const orbit=2*Math.PI*phase, ex=.095*Math.cos(orbit), ey=.066*Math.sin(orbit);
+  const faces=[];
+  function face(points,color,light,edge){
+    const p=clipped(points);
+    if(p.length<3)return;
+    const z=p.reduce((n,x)=>n+x[2],0)/p.length;
+    faces.push({z,p,color,light,edge});
+  }
+  for(let i=0;i<33;i++) {
+    const n=i-phase, s=ratio**n, a=n*angle, c=Math.cos(a), v=Math.sin(a);
+    const z=5.8*(1-s)+.13, back=z+.23*s;
+    if(back<near)continue;
+    const lit=.30+.70*Math.min(1,Math.sqrt(s));
+    function ring(r,t) {
+      return corners.map(([x,y])=>[(x*c-y*v)*r*s-ex,(x*v+y*c)*r*s-ey,t]);
+    }
+    const o0=ring(1.75,z), i0=ring(1.43,z), o1=ring(1.75,back), i1=ring(1.43,back);
+    for(let k=0;k<4;k++){
+      const j=(k+1)%4;
+      face([o1[k],o1[j],i1[j],i1[k]],outer[k],lit,.06);
+      face([o0[k],o0[j],o1[j],o1[k]],outer[k],lit,.06);
+      face([i0[k],i0[j],i1[j],i1[k]],inner[k],lit,.14);
+      face([o0[k],o0[j],i0[j],i0[k]],fronts[k],lit,.24);
+    }
+  }
+  faces.sort((a,b)=>b.z-a.z);
+  for(const {p,color,light,edge} of faces){
+    const shade=color.map((x,i)=>Math.round(shadow[i]+(x-shadow[i])*light));
+    g.beginPath();
+    p.forEach(([x,y,z],i)=>{
+      const px=cx+focal*x/z, py=cy+focal*y/z;
+      if(i)g.lineTo(px,py);else g.moveTo(px,py);
+    });
+    g.closePath();
+    g.fillStyle="rgb("+shade.join(",")+")";g.fill();
+    g.strokeStyle="rgba(255,215,164,"+(edge*light)+")";g.lineWidth=.85;g.stroke();
+  }
+  const shade=g.createRadialGradient(cx,cy,h*.20,cx,cy,Math.hypot(w/2,h/2));
+  shade.addColorStop(0,"rgba(11,8,7,0)");shade.addColorStop(1,"rgba(11,8,7,.54)");
+  g.fillStyle=shade;g.fillRect(0,0,w,h);
+}
+function size(){
+  const r=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+  w=r.width;h=r.height;
+  if(!w||!h)return;
+  canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
+  g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);draw();
+}
+function tick(t){
+  frame=0;
+  if(!playing||!visible||document.hidden){stamp=null;return;}
+  if(stamp!==null)phase=(phase+Math.min(t-stamp,60)*Number(rate.value)/3100)%1;
+  stamp=t;draw();frame=requestAnimationFrame(tick);
+}
+function sync(){
+  toggle.textContent=playing?"Pauză":"Pornește";
+  stamp=null;
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+toggle.disabled=restart.disabled=rate.disabled=false;
+toggle.addEventListener("click",()=>{playing=!playing;sync();});
+restart.addEventListener("click",()=>{phase=initial;stamp=null;draw();});
+document.addEventListener("visibilitychange",sync);
+motion.addEventListener("change",()=>{playing=!motion.matches;sync();});
+new ResizeObserver(size).observe(scene);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(scene);
+size();sync();
+})();
+</script>
+</body></html>
