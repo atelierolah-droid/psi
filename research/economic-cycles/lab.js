@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const [data,r,h]=await Promise.all(['data/fixed.json','results/baseline.json','ECONOMIC_HYPOTHESES.json'].map(async path=>{
+const [data,r,h,w]=await Promise.all(['data/fixed.json','results/baseline.json','ECONOMIC_HYPOTHESES.json','results/wave.json'].map(async path=>{
  const res=await fetch(path);if(!res.ok)throw Error(path);return res.json()
 })).catch(e=>{$('lab').textContent='Date indisponibile / Data unavailable';throw e});
 let en=location.search.includes('en'),idx=152,mode='series',key='ψ';
@@ -11,7 +11,7 @@ const metrics=()=>t(['Durate','Amplitudini','Creștere / scădere'],['Durations'
 function render(){
  document.documentElement.lang=en?'en':'ro';$('lang').textContent=en?'RO':'EN';
  $('lab').innerHTML='<small>'+t('ROMÂNIA · MARTIE 2006 – NOIEMBRIE 2026','ROMANIA · MARCH 2006 – NOVEMBER 2026')+'</small><p>'+t('În 13,55% dintre simulări, căutarea în toate lunile a dat o apropiere de ψ cel puțin la fel de bună. Datele nu susțin un rol special pentru ψ.','In 13.55% of simulations, searching all months yielded an equally close or closer match to ψ. The data do not support a special role for ψ.')+'</p>'+
- '<section><div class="row"><h2>'+t('Stres economic','Economic stress')+'</h2><select id="mode" aria-label="View">'+options([['series',t('Seria lunară','Monthly series')],['overlay',t('Cicluri suprapuse','Overlaid cycles')],['spectrum',t('Spectru','Spectrum')]],mode)+'</select></div><canvas id="chart" aria-label="Economic stress"></canvas><output id="read"></output><input type="range" min="0" max="248" value="'+idx+'" id="month" aria-label="Month"><small id="legend"></small></section>'+
+ '<section><div class="row"><h2>'+t('Stres economic','Economic stress')+'</h2><select id="mode" aria-label="View">'+options([['series',t('Seria lunară','Monthly series')],['wave','Wavelet'],['overlay',t('Cicluri suprapuse','Overlaid cycles')],['spectrum',t('Spectru','Spectrum')]],mode)+'</select></div><canvas id="chart" aria-label="Economic stress"></canvas><output id="read"></output><input type="range" min="0" max="248" value="'+idx+'" id="month" aria-label="Month"><small id="legend"></small></section>'+
  '<section><h2>'+t('Cât de rară este potrivirea?','How rare is the match?')+'</h2><select id="target" aria-label="Constant">'+options(Object.entries(r.targets).map(([k,a])=>[k,k+' · '+fmt(a.q,7)]),key)+'</select><p id="pair"></p><canvas id="distribution" aria-label="Ratio histogram"></canvas><small>'+t('Perechi între 1 și 2, intervale de 0,02. Linia indică ținta când este vizibilă.','Pairs between 1 and 2, bin width 0.02. The line marks targets in range.')+'</small><div id="mc"></div></section>'+
  '<section><h2>'+t('Între două maxime','Between two peaks')+'</h2><p>'+t('Maxime stricte pe ±6 luni. Amplitudinea este creșterea în puncte de la minim la al doilea maxim. Raporturile compară valoarea mai mare cu cea mai mică din două cicluri succesive.','Strict peaks within ±6 months. Amplitude is the point rise from the trough to the second peak. Ratios divide the larger by the smaller across successive cycles.')+'</p>'+
  table([t('Interval','Interval'),t('Minim','Low'),t('Luni','Months'),'Δ',t('Raport luni','Time ratio'),t('Raport Δ','Δ ratio')],r.cycles.map((a,i,c)=>[month(a.start)+' → '+month(a.end),month(a.trough),a.months,fmt(a.amplitude,2),i?ratio(a.months,c[i-1].months):'—',i?ratio(a.amplitude,c[i-1].amplitude):'—']))+
@@ -21,7 +21,7 @@ function render(){
  h.map(a=>'<details><summary>'+a.id+' · '+(en?a.en:a.status)+'</summary><p>'+(en?a.question:a.claim)+'</p></details>').join('')+'</section>';
  $('mode').onchange=e=>{mode=e.target.value;plot()};
  $('month').oninput=e=>{idx=+e.target.value;plot()};
- $('chart').onclick=e=>{if(mode==='series'){idx=Math.min(248,Math.max(0,Math.round((e.offsetX-36)/($('chart').clientWidth-50)*248)));$('month').value=idx;plot()}};
+ $('chart').onclick=e=>{if(mode==='series'||mode==='wave'){idx=Math.min(248,Math.max(0,Math.round((e.offsetX-36)/($('chart').clientWidth-50)*248)));$('month').value=idx;plot()}};
  $('target').onchange=e=>{key=e.target.value;match()};plot();match();
 }
 function frame(id){
@@ -33,7 +33,25 @@ function frame(id){
 }
 function plot(){
  const {c,X,Y,H}=frame('chart'),spec=mode==='spectrum';
- $('month').hidden=mode!=='series';
+ $('month').hidden=!['series','wave'].includes(mode);
+ if(mode==='wave'){
+  const a=w.summary,dy=(H-44)/25,dx=(X(1)-36)/249;
+  for(let k=0;k<25;k++){
+   const y=20+k*dy;
+   w.power[k].forEach((v,i)=>{
+    const z=Math.min(1,v/a.critical95);
+    c.fillStyle=v===null?'#e1dfd8':'hsl('+(172-148*z)+' 52% '+(96-64*Math.sqrt(z))+'%)';
+    c.fillRect(36+i*dx,y,dx+.5,dy+.5)
+   });
+   if(k%4===0){c.fillStyle='#504b43';c.fillText(fmt(w.periods[k],1),4,y+9)}
+  }
+  c.fillStyle='#362710';c.fillRect(36+(idx+.5)*dx,18,1,H-40);
+  c.textAlign='center';for(let i=0;i<5;i++)c.fillText(month(i*62).slice(0,4),X(i/4)-(i===4?6:0),H-6);
+  const levels=w.power.map(row=>row[idx]??-1),best=Math.max(...levels);
+  $('read').textContent=month(idx)+' · '+(best<0?t('Margine exclusă','Excluded edge'):fmt(w.periods[levels.indexOf(best)],1)+t(' luni · putere ',' months · power ')+fmt(best));
+  $('legend').textContent=t('Vertical · perioadă în luni. Gri · margini excluse. Mai închis · putere relativă mai mare. Maxim global ','Vertical · period in months. Grey · excluded edges. Darker · higher relative power. Global maximum ')+month(a.month)+' / '+fmt(a.peakPeriod,1)+t(' luni',' months')+' · p = '+fmt(a.p,5)+t(' (10.000 simulări AR(1)). Testul nu identifică ψ.',' (10,000 AR(1) simulations). This does not identify ψ.');
+  return;
+ }
  for(let i=0;i<=4;i++){c.fillText(String(i*(spec?7:25)),6,Y(i/4)+4);c.fillStyle='#e7e2d9';c.fillRect(36,Y(i/4),X(1)-36,1);c.fillStyle='#504b43'}
  const line=(start,end,color)=>{c.strokeStyle=color;c.lineWidth=1.8;c.beginPath();for(let i=start;i<=end;i++)c.lineTo(X((i-start)/(end-start)),Y(value(i)/100));c.stroke()};
  if(mode==='series'){
@@ -68,5 +86,5 @@ function save(ext,content){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:ext==='csv'?'text/csv':'application/json'}));a.download='economic-cycles.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 $('csv').onclick=()=>save('csv','date,fixed,fixedCount\n'+data.map(v=>v.join(',')).join('\n'));
-$('json').onclick=()=>save('json',JSON.stringify({data,results:r,hypotheses:h},null,2));
+$('json').onclick=()=>save('json',JSON.stringify({data,wavelet:w,results:r,hypotheses:h},null,2));
 render();

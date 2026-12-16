@@ -4,3 +4,6 @@ The selected November 2018 and January 2025 ratio was reproduced at 1.3247204968
 Ten complete peak cycles at ±6 months. Mean absolute log distances to ψ gave unadjusted Monte Carlo p values of 0.612 (durations), 0.790 (amplitudes), 0.953 (rise/fall). These data provide no special support for ψ. The three strongest descriptive periods are 62.25, 41.5 and 22.64 months. They are Fourier bins, not validated economic clocks.
 
 Reproduce with Python 3.12 from this directory. Install numpy==2.2.6 and scipy==1.15.3 then run python engine.py and python tests/check_snapshot.py. The main site uses static results. No forecast.
+
+## V0.3 · Morlet · 2026-12-16
+July 2020, 7.78 months. Peak relative power 4.174 vs 95% global cutoff 12.13. 9400 of 10000 null maxima equal or exceed the observed peak. Exploratory, fitted Gaussian AR(1), parameter uncertainty and changing regimes not modeled. No independent frequency pair identified. See methodology/wave.md.

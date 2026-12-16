@@ -13,7 +13,11 @@ for(const width of [375,1280]){
  assert.equal(await page.locator('details').count(),10);
  assert((await page.innerText('#pair')).includes('2018-11'));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- for(const mode of ['overlay','spectrum','series'])await page.selectOption('#mode',mode);
+ await page.selectOption('#mode','wave');
+  assert((await page.innerText('#legend')).includes('2020-07'));
+  await page.locator('#month').press('Home');
+  assert((await page.innerText('#read')).includes('2006-03'));
+  for(const mode of ['overlay','spectrum','series'])await page.selectOption('#mode',mode);
  await page.selectOption('#target','4:3');
  assert((await page.innerText('#pair')).includes('2015-09'));
  await page.click('#lang');

@@ -103,5 +103,18 @@
       ]
     }
   },
-  "limitations": "Revised data, selection, few cycles, imperfect surrogate models, no independent validation."
+  "limitations": "Revised data, selection, few cycles, imperfect surrogate models, no independent validation.",
+  "wavelet": {
+    "rho": 0.8961500230165429,
+    "peakPeriod": 7.781037327906058,
+    "month": 172,
+    "peak": 4.174406127043094,
+    "hits": 9400,
+    "p": 0.94000599940006,
+    "critical95": 12.130017403324606,
+    "critical99": 15.581644435993644,
+    "seed": 216031,
+    "n": 10000,
+    "interpretation": "No excess global power against fitted AR(1). ECO-003 not directly tested."
+  }
 }

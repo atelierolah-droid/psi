@@ -24,5 +24,20 @@
     ],
     "paired": true,
     "exploratoryAmendment": true
+  },
+  {
+    "id": "ECO-C",
+    "method": "methodology/wave.md",
+    "run": 49685175525,
+    "rho": 0.8961500230165429,
+    "peakPeriod": 7.781037327906058,
+    "month": 172,
+    "peak": 4.174406127043094,
+    "hits": 9400,
+    "p": 0.94000599940006,
+    "critical95": 12.130017403324606,
+    "critical99": 15.581644435993644,
+    "seed": 216031,
+    "n": 10000
   }
 ]
