@@ -1,0 +1,13 @@
+name: Psi hindcast
+on:
+  push:
+    paths: ['research/economic-cycles/models/hindcast.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/economic-cycles/models/hindcast.py
