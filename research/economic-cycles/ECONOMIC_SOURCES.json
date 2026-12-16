@@ -1,0 +1,18 @@
+[
+  {
+    "repo": "atelierolah-droid/economic-radar",
+    "original": "45f219926392178ab5a8636323f7e6b302a46ec0",
+    "verified": "6829a3528fda9633e6a76651fe3585a6fa907259",
+    "blob": "f698c2d9c1f7adf076e16e755155e1372bfeb545",
+    "path": "stress-history-data.js",
+    "columns": [
+      "date",
+      "fixed",
+      "fixedCount"
+    ],
+    "unit": "index points",
+    "frequency": "monthly",
+    "published": null,
+    "asOf": "2026-12-16"
+  }
+]
