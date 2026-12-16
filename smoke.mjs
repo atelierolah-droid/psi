@@ -14,9 +14,26 @@ try{
   assert(!/ψ|4:3|1\.324/.test(await p.innerText('body')));
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.click('#lang');
-  await p.locator('#grid button').first().click();
-  await p.click('#add');
+  const first=p.locator('#grid button').first();
+  const remaining=async n=>{
+    assert.equal(await p.locator('#grid .unassigned').count(),n);
+    assert.equal(await p.isDisabled('#done'),n>0);
+    if(n)assert((await p.innerText('#status')).includes('· '+n+' '));
+  };
+  await remaining(36);
+  const marker=()=>first.evaluate(b=>getComputedStyle(b,'::after').backgroundColor);
+  const blue=await marker();
+  assert.equal(blue,'rgb(22, 116, 172)');
+  await first.click();await remaining(35);
+  assert.notEqual(await marker(),blue);
+  await first.click();await remaining(36);
+  assert.equal(await marker(),blue);
+  await first.click();await p.click('#clear');await remaining(36);
+  await first.click();await p.click('#add');await remaining(35);
+  assert.notEqual(await marker(),blue);
+  console.log('MARKERS OK',width);
   await p.evaluate(()=>[...document.querySelectorAll('#grid button')].slice(1).forEach(b=>b.click()));
+  await remaining(0);
   await p.click('#done');
   assert.equal(await p.locator('tr').count(),6);
   const download=p.waitForEvent('download');

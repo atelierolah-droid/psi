@@ -22,12 +22,15 @@ function render(){
   }
   $('add').disabled=!used.has(active)||used.size>=36;
   $('clear').disabled=!used.has(active);
-  $('done').disabled=labels.includes(null);
-  $('status').textContent=labels.includes(null)?t('Mai sunt forme fără grupă.','Some shapes are still unassigned.'):t('Toate formele sunt grupate.','All shapes assigned.');
+  const remaining=labels.filter(v=>v===null).length;
+  $('done').disabled=remaining>0;
+  $('status').classList.toggle('pending',remaining>0);
+  $('status').textContent=remaining?t('Fără grupă · ','Unassigned · ')+remaining+t(' din 36',' of 36'):t('Toate formele sunt grupate.','All shapes assigned.');
   trial.d.forEach((v,i)=>{
     const b=$('grid').children[i];
+    b.classList.toggle('unassigned',labels[i]===null);
     b.lastChild.textContent=labels[i]===null?'':letter(labels[i]);
-    b.setAttribute('aria-label',t('Formă ','Shape ')+(i+1)+' '+b.lastChild.textContent);
+    b.setAttribute('aria-label',t('Formă ','Shape ')+(i+1)+' '+(b.lastChild.textContent||t('fără grupă','unassigned')));
     b.setAttribute('aria-pressed',String(labels[i]===active));
   });
   if(locked)report();

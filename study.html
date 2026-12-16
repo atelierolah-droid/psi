@@ -17,9 +17,14 @@ i{display:block;border-radius:48% 52% 46% 54% / 53% 45% 55% 47%;background:radia
 b{position:absolute;bottom:0;right:3px;color:#664719;font-size:12px;background:#fffefa;border-radius:4px}
 #tools{position:sticky;top:0;background:#faf8f3;z-index:1;padding:8px 0;border-bottom:1px solid #d6cfbf}
 #tabs{display:flex;gap:5px;overflow:auto;padding:4px}small{color:#605948}td,th{padding:7px;text-align:left;border-bottom:1px solid #ddd}table{width:100%}footer{margin-top:24px}
+#grid button.unassigned{border-color:#2777a4;box-shadow:inset 0 0 0 1px #2777a4}
+#status{display:flex;align-items:center;gap:7px;margin-top:8px;font-weight:600}
+#status.pending{color:#155b83}
+#status.pending::before,#grid button.unassigned::after{content:"";width:8px;height:8px;border-radius:50%;background:#1674ac}
+#grid button.unassigned::after{position:absolute;top:5px;right:5px}
 </style></head>
 <body><header>ATELIER OLAH / VISUAL STUDY <button id="lang">EN</button></header>
 <main><h1 id="title"></h1><p id="help"></p><small id="local"></small>
 <div id="tools"><div id="tabs"></div><div class="bar"><button id="add"></button><button id="clear"></button><button id="done" class="primary"></button></div><small role="status" id="status"></small></div>
 <div id="grid"></div><section id="report" hidden></section>
-</main><script type="module" src="study.mjs"></script></body></html>
+</main><script type="module" src="study.mjs?v=markers1"></script></body></html>
