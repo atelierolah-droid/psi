@@ -17,5 +17,14 @@
     "source": "display_audit.py",
     "verified": "2026-12-16",
     "scope": "simulation only"
+  },
+  {
+    "id": "EV008",
+    "experiment": "E008",
+    "verified": "2026-12-16",
+    "source": "test_vision.mjs",
+    "method": "research/008-discrimination.md",
+    "scope": "null calibration only",
+    "limitation": "No human responses or physical calibration"
   }
 ]

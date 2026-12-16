@@ -141,5 +141,17 @@
         "to43": 95
       }
     ]
+  },
+  {
+    "id": "E008",
+    "date": "2026-12-16",
+    "run": 49680284647,
+    "method": "research/008-discrimination.md",
+    "seed": 16012026,
+    "syntheticSessions": 10000,
+    "humanSessions": 0,
+    "primary": 369,
+    "grid": 386,
+    "any": 2078
   }
 ]

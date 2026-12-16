@@ -24,6 +24,11 @@
       "E007",
       "does_not_test",
       "H003"
+    ],
+    [
+      "E008",
+      "does_not_test",
+      "H006"
     ]
   ]
 }

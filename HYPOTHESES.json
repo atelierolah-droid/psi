@@ -29,5 +29,11 @@
     "claim": "Rounding preserves rankings for all simulated partitions",
     "status": "refuted_in_simulation",
     "evidence": "E007"
+  },
+  {
+    "id": "H006",
+    "claim": "Above-chance discrimination of the relative ψ to 4/3 increment on a fixed screen",
+    "status": "insufficient_data",
+    "protocol": "research/008-discrimination.md"
   }
 ]

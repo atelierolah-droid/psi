@@ -1,8 +1,7 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "date": "2026-12-16",
   "empirical_claims_confirmed": 0,
-  "simulationRun": 49679429333,
-  "publication": "check main live job",
-  "next": "Independent discrimination task with randomized comparison sides and predeclared thresholds"
+  "simulationRun": 49680284647,
+  "next": "Physical display calibration and power analysis before independent cohort"
 }
