@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -v
+      - run: node test_vision.mjs
       - run: node simulate.mjs
       - run: python3 display_audit.py
       - run: |
