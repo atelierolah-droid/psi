@@ -32,3 +32,10 @@ export function summarize(d,labels){
     name,value,rms:gaps.length?Math.sqrt(gaps.reduce((s,x)=>s+(x-Math.log(value))**2,0)/gaps.length):null
   }))};
 }
+
+export function pilot(seed){
+  const trial=generate(seed);
+  const span=[4,5,6][Math.floor(random((Math.imul(seed,2246822519) ^ (seed>>>16))>>>0)()*3)];
+  const d=trial.d.map(x=>60*span**(Math.log(x/12)/Math.log(5)-1));
+  return {...trial,span,d};
+}

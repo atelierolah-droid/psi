@@ -7,7 +7,7 @@ try{
   p.setDefaultTimeout(4000);
   const errors=[];
   p.on('pageerror',e=>errors.push(String(e)));
-  await p.goto('http://127.0.0.1:8090/study.html');
+  await p.goto((process.env.SITE||'http://127.0.0.1:8090/')+'study.html');
   await p.waitForSelector('#grid button');
   assert.equal(await p.locator('#grid button').count(),36);
   assert(await p.isDisabled('#done'));
@@ -21,7 +21,13 @@ try{
   assert.equal(await p.locator('tr').count(),6);
   const download=p.waitForEvent('download');
   await p.click('#export');
-  assert.match((await download).suggestedFilename(),/json$/);
+  const file=await download;
+  const data=JSON.parse((await import('node:fs')).readFileSync(await file.path(),'utf8'));
+  assert.equal(data.version,'0.3.3');
+  assert([4,5,6].includes(data.span));
+  assert.equal(data.geometry.layoutCSS.length,36);
+  assert(data.geometry.layoutCSS.every((w,i)=>w>0&&Math.abs(w-data.d[i])<0.02));
+  assert.equal(data.labels.length,36);
   assert.deepEqual(errors,[]);
   console.log('UI OK',width);
   await p.close();
