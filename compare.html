@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Olah · 02 / Visual study</title>
+<style>
+*{box-sizing:border-box}body{max-width:680px;margin:auto;padding:16px;background:#faf8f3;color:#262720;font:16px/1.5 system-ui}
+header,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{letter-spacing:.13em;font-size:12px;border-bottom:1px solid #d6cfbf;padding-bottom:10px}
+h1{font:400 clamp(26px,5vw,40px) Georgia;margin:18px 0}
+button,a{color:#694822}button{background:white;border:1px solid #baad97;font:inherit;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid #744c12}
+#start{background:#624729;color:white}
+.pair button{flex:1;background:#fffefa;padding:0 0 12px}
+span{display:grid;place-items:center;height:252px}
+i{width:18px;display:block;background:#2c302e}
+progress{width:100%;accent-color:#87683c}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px;border-bottom:1px solid #ded9ce}
+[hidden]{display:none}
+</style></head>
+<body><header>ATELIER OLAH / 02 <button id="lang">EN</button></header>
+<main><h1 id="title"></h1>
+<section id="intro"><p id="info"></p><button id="start"></button></section>
+<section hidden id="task"><progress max="96" value="0" aria-label="Progress"></progress>
+<div class="pair"><button id="left"><span><i></i></span><strong></strong></button><button id="right"><span><i></i></span><strong></strong></button></div><p id="hint"></p></section>
+<section hidden id="result"></section></main>
+<script type="module" src="compare.mjs"></script></body></html>

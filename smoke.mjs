@@ -31,6 +31,25 @@ try{
   assert.equal(typeof data.rounding.changed,'boolean');
   assert.deepEqual(errors,[]);
   console.log('UI OK',width);
+  await p.goto((process.env.SITE||'http://127.0.0.1:8090/')+'compare.html');
+  await p.click('#start');
+  assert(!/ψ|4:3|1\.324/.test(await p.innerText('body')));
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.clock.install();
+  for(let n=0;n<96;n++){
+    await p.locator('#left i').waitFor({state:'visible'});
+    await p.keyboard.press(n%2?'ArrowLeft':'ArrowRight');
+    await p.clock.fastForward(250);
+  }
+  await p.waitForSelector('#save');
+  const saved=p.waitForEvent('download');
+  await p.click('#save');
+  const record=JSON.parse((await import('node:fs')).readFileSync(await (await saved).path(),'utf8'));
+  assert.equal(record.rows.length,96);
+  assert.equal(record.summary.flagged,false);
+  assert.equal(record.summary.hits.length,6);
+  assert.deepEqual(errors,[]);
+  console.log('VISION OK',width);
   await p.close();
  }
 }finally{await browser.close()}
