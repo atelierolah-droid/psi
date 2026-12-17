@@ -1,0 +1,25 @@
+name: Psi AI panel prevalidation
+on:
+  push:
+    branches:
+      - psi-ai-workflow
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'ai-roles.json'
+      - 'ai-pilot-status.json'
+      - 'ai-status.json'
+      - 'tests/ai-panel-prevalidation.cjs'
+      - '.github/workflows/ai-panel-prevalidation.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/ai-panel-prevalidation.cjs
