@@ -1,0 +1,75 @@
+{
+  "schema": "psi-ai-workflow-checkpoint-v1",
+  "issueNumber": 4,
+  "recordedAtUtc": "2026-12-17T23:39:30.249Z",
+  "phase": "baseline_prevalidation",
+  "outcome": "partial",
+  "baseHead": "8ab8fd32a025d9f792705148b7893a75600ba9fc",
+  "testedCommit": "a3458a816d07fd1e2d2ba3d8c720f8c2efc21225",
+  "evidence": {
+    "pilot": {
+      "issue": 1,
+      "agentsStarted": 6,
+      "agentsCompleted": 6,
+      "activeAtCompletion": 0,
+      "source": "interactive_chat_session",
+      "report": "ai-pilot-status.json"
+    },
+    "directCommunication": {
+      "agents": 2,
+      "messages": 3,
+      "source": "interactive_chat_session",
+      "url": "https://github.com/atelierolah-droid/psi/issues/4#issuecomment-7824561350"
+    },
+    "inlineAutomation": {
+      "issue": 2,
+      "source": "manual_trigger_inline",
+      "agentsNew": 0,
+      "url": "https://github.com/atelierolah-droid/psi/issues/2#issuecomment-7824358746"
+    },
+    "baselineTests": {
+      "runId": 50184972817,
+      "jobId": 154767243674,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "logsRead": true,
+      "url": "https://github.com/atelierolah-droid/psi/actions/runs/50184972817",
+      "scope": "Mock DOM/fetch Node tests and report consistency; no browser or background run proven"
+    },
+    "mainExistingWorkflows": {
+      "mathematical": 50182274165,
+      "perception": 50182274263,
+      "economicCycles": 50182274037,
+      "allPassed": true
+    }
+  },
+  "gates": {
+    "backgroundIssue3": {
+      "status": "pending",
+      "valid": false
+    },
+    "workflowIssue4": {
+      "status": "partial",
+      "valid": false
+    },
+    "researchIssue5": {
+      "status": "waiting_for_gates",
+      "started": false
+    }
+  },
+  "limits": {
+    "rolesConfigured": 60,
+    "maxAgentsPerBatch": 6,
+    "agentProcessesPermanent": false,
+    "schedule": "hourly",
+    "paidApiPurchased": false
+  },
+  "nextStep": "Implement persistent collaboration protocol for messages, artifacts, stage dependencies, idempotent resume and coordinator review, then test on this branch. Read actual Actions, issue #3 and issue #4 before advancement; continue without duplicate prevalidation. Do not mark the workflow fully validated or start research #5 until gates pass.",
+  "unverified": [
+    "Hourly scheduled background execution",
+    "Persistent workflow implementation and multi-session resumption",
+    "Publication/live Pages view",
+    "Extended research results"
+  ]
+}
