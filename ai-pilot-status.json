@@ -1,0 +1,87 @@
+{
+  "schema": "psi-ai-pilot-status-v1",
+  "recordedAtUtc": "2026-12-17T23:18:59.479Z",
+  "source": "interactive_chat_session",
+  "issueNumber": 1,
+  "issueUrl": "https://github.com/atelierolah-droid/psi/issues/1",
+  "rolesConfigured": 60,
+  "agentsStarted": 6,
+  "agentsCompleted": 6,
+  "activeAgentsAtCompletion": 0,
+  "orchestratorCount": 1,
+  "mode": "delegated",
+  "scheduledAutomationValidated": false,
+  "paidApiUsed": false,
+  "additionalCreditsPurchased": false,
+  "empiricalObservations": 0,
+  "summary": "Șase execuții separate în sesiunea ChatGPT, cu răspunsuri finalizate și sinteză verificată. Pilotul nu demonstrează declanșarea automată din site, disponibilitatea permanentă sau 60 de agenți simultani.",
+  "numericChecks": {
+    "psi": 1.324717957244746,
+    "fourThirds": 1.3333333333333333,
+    "difference": 0.008615376088587201,
+    "relativeDifferenceToPsiPct": 0.6503554995590266,
+    "relativeDifferenceToFourThirdsPct": 0.6461532066440401,
+    "arithmeticMidpoint": 1.3290256452890397,
+    "geometricMidpoint": 1.3290186641502297,
+    "logDifference": 0.006482498128819034,
+    "beamPsi": 2.3247179572447463,
+    "beam43": 2.37037037037037
+  },
+  "roles": [
+    {
+      "id": 1,
+      "team": "Matematică",
+      "specialty": "Algebră și ecuații",
+      "status": "completed",
+      "result": "Metoda Newton confirmă ψ; f(4/3)=1/27, deci nu este rădăcină. Δ=0,008615376; separarea necesită precizie a raportului și interval de încredere care exclude rivalul.",
+      "evidenceType": "calculation_and_proof"
+    },
+    {
+      "id": 11,
+      "team": "Fizică",
+      "specialty": "Mecanică",
+      "status": "completed",
+      "result": "Pentru grinzi în consolă identice ca material și secțiune, raportul rigidităților este s³; ψ³=2,324717957, (4/3)³=2,370370370. Diferență 1,96378%; control E, I, lungime, prindere, sarcini mici. Nicio măsurătoare fizică.",
+      "evidenceType": "conditional_model_and_protocol"
+    },
+    {
+      "id": 21,
+      "team": "Biologie",
+      "specialty": "Morfometrie",
+      "status": "completed",
+      "result": "Un singur raport omolog preînregistrat, măsurători calibrate, analist orb, eșantion independent. Pentru deviația log ipotetică 0,02 și test unilateral α=0,05, putere 80%, n=236; pentru 0,05 n=1472. Eroarea sistematică și echivalența necesită dimensionare separată.",
+      "evidenceType": "hypothetical_power_design"
+    },
+    {
+      "id": 31,
+      "team": "Arhitectură",
+      "specialty": "Proporții construite",
+      "status": "completed",
+      "result": "La o latură de 1000 mm, diferența laturii lungi este 8,615 mm. Propunere pilot: aproximativ 200 participanți independenți, panouri de arie egală, randomizare stânga/dreapta, test binomial și controlul iluminării și materialului. Preferința nu demonstrează selecție naturală.",
+      "evidenceType": "calculation_and_protocol"
+    },
+    {
+      "id": 41,
+      "team": "Economie",
+      "specialty": "Serii temporale",
+      "status": "completed",
+      "result": "AR(1) fix compară 1/ψ=0,7548776662 cu 0,75 și repere AR estimat/naiv. Separare cronologică, vintage efective când există, fără anticiparea datelor, Holm și intervale de pierdere pereche. Avantaj MSE idealizat ≈0,00553%; protocolul nu are date empirice și este subdimensionat pentru discriminare fină.",
+      "evidenceType": "conditional_model_and_protocol"
+    },
+    {
+      "id": 51,
+      "team": "Validare",
+      "specialty": "Controlul erorilor",
+      "status": "completed",
+      "result": "Pe log-raport, diferența 0,006482498; pentru clasificare punctuală normală, σ cunoscută, fără bias, ≤5% eroare, n=7,26,104,644 pentru σ=0,5%,1%,2%,5%. Preregistrare, corecția comparațiilor multiple, eșantion independent și test de echivalență separat.",
+      "evidenceType": "calculation_and_validation_protocol"
+    }
+  ],
+  "limitations": [
+    "Agenti separați în aceeași sesiune de orchestrare, nu modele științific independente sau dovezi experimentale independente.",
+    "Activi la final: zero; nu sunt procese permanente pe site.",
+    "Rularea programată separată nu a fost verificată.",
+    "Nu au fost accesate servicii API plătite sau cumpărate credite; consumul de cotă al abonamentului nu a fost măsurat.",
+    "Fără observații empirice; concluzii matematice și protocoale condiționate."
+  ]
+}
