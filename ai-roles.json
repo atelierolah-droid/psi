@@ -1,0 +1,308 @@
+{
+  "schema": "psi-ai-roles-v1",
+  "rolesConfigured": 60,
+  "maxRolesPerTask": 6,
+  "selection": "one per team, rotate by (issueNumber-1)%10",
+  "roles": [
+    {
+      "id": 1,
+      "team": "Matematică",
+      "specialty": "Algebră și ecuații"
+    },
+    {
+      "id": 2,
+      "team": "Matematică",
+      "specialty": "Șiruri și recurențe"
+    },
+    {
+      "id": 3,
+      "team": "Matematică",
+      "specialty": "Geometrie euclidiană"
+    },
+    {
+      "id": 4,
+      "team": "Matematică",
+      "specialty": "Geometrie fractală"
+    },
+    {
+      "id": 5,
+      "team": "Matematică",
+      "specialty": "Teoria numerelor"
+    },
+    {
+      "id": 6,
+      "team": "Matematică",
+      "specialty": "Combinatorică"
+    },
+    {
+      "id": 7,
+      "team": "Matematică",
+      "specialty": "Sisteme dinamice"
+    },
+    {
+      "id": 8,
+      "team": "Matematică",
+      "specialty": "Analiză numerică"
+    },
+    {
+      "id": 9,
+      "team": "Matematică",
+      "specialty": "Optimizare"
+    },
+    {
+      "id": 10,
+      "team": "Matematică",
+      "specialty": "Demonstrații independente"
+    },
+    {
+      "id": 11,
+      "team": "Fizică",
+      "specialty": "Mecanică"
+    },
+    {
+      "id": 12,
+      "team": "Fizică",
+      "specialty": "Conservare și scalare"
+    },
+    {
+      "id": 13,
+      "team": "Fizică",
+      "specialty": "Unde și oscilații"
+    },
+    {
+      "id": 14,
+      "team": "Fizică",
+      "specialty": "Termodinamică"
+    },
+    {
+      "id": 15,
+      "team": "Fizică",
+      "specialty": "Fluide"
+    },
+    {
+      "id": 16,
+      "team": "Fizică",
+      "specialty": "Optică"
+    },
+    {
+      "id": 17,
+      "team": "Fizică",
+      "specialty": "Materiale"
+    },
+    {
+      "id": 18,
+      "team": "Fizică",
+      "specialty": "Cosmologie"
+    },
+    {
+      "id": 19,
+      "team": "Fizică",
+      "specialty": "Simulare fizică"
+    },
+    {
+      "id": 20,
+      "team": "Fizică",
+      "specialty": "Dimensionalitate"
+    },
+    {
+      "id": 21,
+      "team": "Biologie",
+      "specialty": "Morfometrie"
+    },
+    {
+      "id": 22,
+      "team": "Biologie",
+      "specialty": "Ramificare vegetală"
+    },
+    {
+      "id": 23,
+      "team": "Biologie",
+      "specialty": "Dezvoltare biologică"
+    },
+    {
+      "id": 24,
+      "team": "Biologie",
+      "specialty": "Filotaxie"
+    },
+    {
+      "id": 25,
+      "team": "Biologie",
+      "specialty": "Anatomie comparată"
+    },
+    {
+      "id": 26,
+      "team": "Biologie",
+      "specialty": "Ecologie"
+    },
+    {
+      "id": 27,
+      "team": "Biologie",
+      "specialty": "Evoluție"
+    },
+    {
+      "id": 28,
+      "team": "Biologie",
+      "specialty": "Biomecanică"
+    },
+    {
+      "id": 29,
+      "team": "Biologie",
+      "specialty": "Imagistică biologică"
+    },
+    {
+      "id": 30,
+      "team": "Biologie",
+      "specialty": "Validarea măsurătorilor"
+    },
+    {
+      "id": 31,
+      "team": "Arhitectură",
+      "specialty": "Proporții construite"
+    },
+    {
+      "id": 32,
+      "team": "Arhitectură",
+      "specialty": "Hans van der Laan"
+    },
+    {
+      "id": 33,
+      "team": "Arhitectură",
+      "specialty": "Richard Padovan"
+    },
+    {
+      "id": 34,
+      "team": "Arhitectură",
+      "specialty": "Tipologii"
+    },
+    {
+      "id": 35,
+      "team": "Arhitectură",
+      "specialty": "Structuri"
+    },
+    {
+      "id": 36,
+      "team": "Arhitectură",
+      "specialty": "Percepție vizuală"
+    },
+    {
+      "id": 37,
+      "team": "Arhitectură",
+      "specialty": "Modelare parametrică"
+    },
+    {
+      "id": 38,
+      "team": "Arhitectură",
+      "specialty": "Geometrie urbană"
+    },
+    {
+      "id": 39,
+      "team": "Arhitectură",
+      "specialty": "Dimensiuni și toleranțe"
+    },
+    {
+      "id": 40,
+      "team": "Arhitectură",
+      "specialty": "Experimente spațiale"
+    },
+    {
+      "id": 41,
+      "team": "Economie",
+      "specialty": "Serii temporale"
+    },
+    {
+      "id": 42,
+      "team": "Economie",
+      "specialty": "Cicluri economice"
+    },
+    {
+      "id": 43,
+      "team": "Economie",
+      "specialty": "Indicatori macro"
+    },
+    {
+      "id": 44,
+      "team": "Economie",
+      "specialty": "Modelare predictivă"
+    },
+    {
+      "id": 45,
+      "team": "Economie",
+      "specialty": "Comparații de bază"
+    },
+    {
+      "id": 46,
+      "team": "Economie",
+      "specialty": "Date oficiale"
+    },
+    {
+      "id": 47,
+      "team": "Economie",
+      "specialty": "Risc și volatilitate"
+    },
+    {
+      "id": 48,
+      "team": "Economie",
+      "specialty": "Testare prospectivă"
+    },
+    {
+      "id": 49,
+      "team": "Economie",
+      "specialty": "Cauzalitate"
+    },
+    {
+      "id": 50,
+      "team": "Economie",
+      "specialty": "Robustețe economică"
+    },
+    {
+      "id": 51,
+      "team": "Validare",
+      "specialty": "Controlul erorilor"
+    },
+    {
+      "id": 52,
+      "team": "Validare",
+      "specialty": "Reproductibilitate"
+    },
+    {
+      "id": 53,
+      "team": "Validare",
+      "specialty": "Audit surse"
+    },
+    {
+      "id": 54,
+      "team": "Validare",
+      "specialty": "Ipoteze nule"
+    },
+    {
+      "id": 55,
+      "team": "Validare",
+      "specialty": "Putere statistică"
+    },
+    {
+      "id": 56,
+      "team": "Validare",
+      "specialty": "Bias de selecție"
+    },
+    {
+      "id": 57,
+      "team": "Validare",
+      "specialty": "Comparații multiple"
+    },
+    {
+      "id": 58,
+      "team": "Validare",
+      "specialty": "Validare externă"
+    },
+    {
+      "id": 59,
+      "team": "Validare",
+      "specialty": "Validare software"
+    },
+    {
+      "id": 60,
+      "team": "Validare",
+      "specialty": "Sinteză critică"
+    }
+  ]
+}
