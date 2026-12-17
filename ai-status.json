@@ -1,0 +1,12 @@
+{
+  "schema": "psi-ai-status-v1",
+  "lastRunUtc": null,
+  "issueNumber": null,
+  "issueUrl": null,
+  "outcome": "waiting",
+  "rolesConfigured": 60,
+  "rolesExecuted": 0,
+  "independentAgentsCompleted": 0,
+  "mode": "none",
+  "summary": "Nicio execuție confirmată încă."
+}
