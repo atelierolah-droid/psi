@@ -1,11 +1,11 @@
 {
   "schema": "psi-ai-workflow-checkpoint-v1",
   "issueNumber": 4,
-  "recordedAtUtc": "2026-12-18T22:27:31Z",
-  "phase": "panel_test_harness_fixed_pending_ci",
+  "recordedAtUtc": "2026-12-18T23:27:30Z",
+  "phase": "software_validated_integrated_pilot_pending",
   "outcome": "partial",
   "baseHead": "8ab8fd32a025d9f792705148b7893a75600ba9fc",
-  "testedCommit": "a3458a816d07fd1e2d2ba3d8c720f8c2efc21225",
+  "testedCommit": "72eb22c4885c925ab3bc85812d57ce6ba1302ed6",
   "evidence": {
     "pilot": {
       "issue": 1,
@@ -66,7 +66,7 @@
     "schedule": "hourly",
     "paidApiPurchased": false
   },
-  "nextStep": "Read CI logs for corrected panel harness and checkpoint cases; then real integrated delegated pilot if available.",
+  "nextStep": "Integrated real delegated pilot with bidirectional messages and persistent resumption; delegation unavailable in this run. Do not repeat identical CI audit.",
   "unverified": [
     "Persistent workflow implementation and multi-session resumption",
     "Publication/live Pages view",
@@ -85,9 +85,9 @@
       "No delegation tool available in 2026-12-18T06:27Z run"
     ],
     "testEvidence": {
-      "runId": 50232459150,
-      "jobId": 154925500595,
-      "commit": "1c797d58aca511c4f93562fde17f1d46d0dac412",
+      "runId": 50401720290,
+      "jobId": 155505634254,
+      "commit": "72eb22c4885c925ab3bc85812d57ce6ba1302ed6",
       "passed": 5,
       "failed": 0,
       "logsRead": true,
@@ -96,22 +96,22 @@
   },
   "ui": {
     "commit": "0bed531e9bf24659cd736262a8c731ea23b14911",
-    "status": "implemented_pending_tests",
+    "status": "mock_tests_passed",
     "scope": "Read-only checkpoint, stale and invalid states, links to queue; active agents never inferred.",
     "testEvidence": {
-      "runId": 50392042442,
-      "jobId": 155472302991,
-      "passed": 3,
-      "failed": 5,
+      "runId": 50401720274,
+      "jobId": 155505634006,
+      "passed": 9,
+      "failed": 0,
       "logsRead": true,
-      "cause": "Harness selected first inline script only after checkpoint script insertion.",
-      "fixCommit": "6b338ff38892945911d5d68b355d996332c21ed6",
-      "status": "pending_validation"
+      "scope": "Mock DOM/fetch, including checkpoint validation; not a live browser test",
+      "fixCommit": "6b338ff38892945911d5d68b355d996332c21ed6"
     }
   },
   "latestExecution": {
     "mode": "sequential",
     "independentAgentsCompleted": 0,
-    "scope": "software test harness correction"
+    "scope": "CI log verification",
+    "executionSource": "scheduled_background"
   }
 }
