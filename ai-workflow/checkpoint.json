@@ -1,8 +1,8 @@
 {
   "schema": "psi-ai-workflow-checkpoint-v1",
   "issueNumber": 4,
-  "recordedAtUtc": "2026-12-18T06:27:31Z",
-  "phase": "protocol_mock_tests_passed",
+  "recordedAtUtc": "2026-12-18T21:27:30Z",
+  "phase": "checkpoint_ui_implemented_pending_tests",
   "outcome": "partial",
   "baseHead": "8ab8fd32a025d9f792705148b7893a75600ba9fc",
   "testedCommit": "a3458a816d07fd1e2d2ba3d8c720f8c2efc21225",
@@ -66,7 +66,7 @@
     "schedule": "hourly",
     "paidApiPurchased": false
   },
-  "nextStep": "Integrate read-only checkpoint UI and test invalid/stale data; harden review gates. Real delegated pilot remains pending; no delegation tool available in this run.",
+  "nextStep": "Add targeted DOM/fetch tests for checkpoint panel (valid, stale, future, malformed, HTTP failure); inspect CI logs. Real delegated integrated pilot remains pending.",
   "unverified": [
     "Persistent workflow implementation and multi-session resumption",
     "Publication/live Pages view",
@@ -93,5 +93,10 @@
       "logsRead": true,
       "scope": "mock software tests only"
     }
+  },
+  "ui": {
+    "commit": "0bed531e9bf24659cd736262a8c731ea23b14911",
+    "status": "implemented_pending_tests",
+    "scope": "Read-only checkpoint, stale and invalid states, links to queue; active agents never inferred."
   }
 }
