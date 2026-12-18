@@ -11,6 +11,23 @@
 <h3>Ultima execuție a automatizării</h3>
 <p id="psi-run" aria-live="polite">Se citește raportul…</p>
 <p><a id="psi-report" href="https://github.com/atelierolah-droid/psi/issues/1">Pilot ψ versus 4:3</a> · <a href="https://github.com/atelierolah-droid/psi/issues?q=is%3Aissue+%22%5BPSI-AI%5D%22">Coadă și rapoarte</a></p>
+<h3>Colaborare — checkpoint de dezvoltare</h3>
+<p id="psi-checkpoint" aria-live="polite">Se citește checkpointul…</p>
+<p><a href="https://github.com/atelierolah-droid/psi/issues/4">Implementare colaborativă #4</a> · <a href="https://github.com/atelierolah-droid/psi/issues/5">Cercetare extinsă #5</a> · <a href="https://github.com/atelierolah-droid/psi/blob/psi-ai-workflow/ai-workflow/checkpoint.json">Checkpoint original</a></p>
+<script>(()=>{'use strict';
+const el=document.getElementById('psi-checkpoint');
+async function loadCheckpoint(){
+try{
+const response=await fetch('ai-workflow/checkpoint.json',{cache:'no-store'});
+if(!response.ok)throw Error('HTTP');
+const c=await response.json();
+if(c.schema!=='psi-ai-workflow-checkpoint-v1'||c.issueNumber!==4||!Number.isFinite(Date.parse(c.recordedAtUtc))||Date.parse(c.recordedAtUtc)>Date.now()+300000||c.limits?.rolesConfigured!==60||c.limits?.maxAgentsPerBatch!==6||!['partial','completed','blocked'].includes(c.outcome)||typeof c.nextStep!=='string'||typeof c.gates?.workflowIssue4?.valid!=='boolean'||typeof c.gates?.backgroundIssue3?.valid!=='boolean')throw Error('Schema');
+const stale=Date.now()-Date.parse(c.recordedAtUtc)>7200000;
+el.textContent=(stale?'Checkpoint mai vechi de două ore; nu reprezintă stare live. ':'')+new Date(c.recordedAtUtc).toLocaleString('ro-RO')+' · 60 roluri configurate, maximum 6 per lot. Agenți activi acum: neconfirmați. #3: '+(c.gates.backgroundIssue3.valid?'validat conform checkpointului':'nevalidat')+' · #4: '+(c.gates.workflowIssue4.valid?'validat conform checkpointului':'nevalidat')+' · #5: '+(c.gates.workflowIssue4.valid&&c.gates.backgroundIssue3.valid?'condiții consemnate; pornire neconfirmată':'în așteptare')+'. Următor pas: '+c.nextStep.slice(0,500);
+}catch(e){el.textContent='Checkpoint indisponibil sau invalid. Starea colaborării și agenții activi nu pot fi confirmați.'}
+}
+loadCheckpoint();
+})();</script>
 <label for="psi-task">Obiectiv științific</label>
 <textarea id="psi-task" maxlength="4000" rows="4" placeholder="Ce ipoteză despre ψ dorești să verificăm?" style="display:block;width:100%;box-sizing:border-box;font:inherit"></textarea>
 <p>Obiectivul și rapoartele sunt publice pe GitHub. Nu include date personale, parole sau informații confidențiale.</p>
