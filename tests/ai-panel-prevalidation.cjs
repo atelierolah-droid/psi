@@ -8,15 +8,18 @@ const roster=read('ai-roles.json');
 const pilot=read('ai-pilot-status.json');
 const current=read('ai-status.json');
 const html=fs.readFileSync('index.html','utf8');
-const script=html.match(/<section id="ai-orchestrator">[\s\S]*?<script>([\s\S]*?)<\/script>/)?.[1];
-assert.ok(script,'orchestrator script must exist');
+const section=html.match(/<section id="ai-orchestrator">[\s\S]*?<\/section>/)?.[0];
+assert.ok(section);
+const scripts=[...section.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+assert.equal(scripts.length,2);
+const checkpoint=read('ai-workflow/checkpoint.json');
 const waiting={schema:'psi-ai-status-v1',outcome:'waiting',rolesConfigured:60};
 const copy=x=>JSON.parse(JSON.stringify(x));
-async function render(p=pilot,s=current,fail=false){
+async function render(p=pilot,s=current,fail=false,c=checkpoint){
   const elements=new Map();let destination=null;
   const make=()=>({textContent:'',value:'',children:[],style:{},append(e){this.children.push(e)},replaceChildren(){this.children=[]},click(){}});
   const document={createElement:make,getElementById(id){if(!elements.has(id))elements.set(id,make());return elements.get(id)}};
-  vm.runInNewContext(script,{document,URL,Blob,window:{location:{assign:u=>destination=u}},fetch:async path=>({ok:!fail,status:503,json:async()=>path==='ai-pilot-status.json'?copy(p):copy(s)}),setInterval:()=>{},setTimeout:()=>{}});
+  for(const script of scripts) vm.runInNewContext(script,{document,URL,Blob,window:{location:{assign:u=>destination=u}},fetch:async path=>({ok:!fail,status:503,json:async()=>path==='ai-pilot-status.json'?copy(p):path==='ai-workflow/checkpoint.json'?copy(c):copy(s)}),setInterval:()=>{},setTimeout:()=>{}});
   await new Promise(resolve=>setImmediate(resolve));
   return {el:id=>document.getElementById(id),destination:()=>destination};
 }
@@ -65,4 +68,17 @@ test('empty or too long task does not navigate; valid task is encoded for owner 
 });
 test('HTTP failure is reported rather than displaying fabricated agents',async()=>{
   const r=await render(pilot,current,true);assert.equal(r.el('psi-pilot-roles').children.length,0);assert.match(r.el('psi-pilot-run').textContent,/indisponibil/);assert.match(r.el('psi-run').textContent,/nu este disponibil/);
+});
+
+test('checkpoint valid, stale, future, malformed and HTTP failure',async()=>{
+ const fresh={...checkpoint,recordedAtUtc:new Date().toISOString()};
+ let r=await render(pilot,current,false,fresh);
+ assert.match(r.el('psi-checkpoint').textContent,/Agenți activi acum: neconfirmați/);
+ assert.match(r.el('psi-checkpoint').textContent,/#5: în așteptare/);
+ r=await render(pilot,current,false,{...fresh,recordedAtUtc:new Date(Date.now()-10800000).toISOString()});
+ assert.match(r.el('psi-checkpoint').textContent,/mai vechi de două ore/);
+ for(const c of [{...fresh,recordedAtUtc:new Date(Date.now()+3600000).toISOString()},{...fresh,schema:'invalid'},{...fresh,limits:{rolesConfigured:60,maxAgentsPerBatch:7}}]){
+  r=await render(pilot,current,false,c);assert.match(r.el('psi-checkpoint').textContent,/indisponibil sau invalid/);
+ }
+ r=await render(pilot,current,true,fresh);assert.match(r.el('psi-checkpoint').textContent,/indisponibil sau invalid/);
 });
