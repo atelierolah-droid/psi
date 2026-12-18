@@ -1,8 +1,8 @@
 {
   "schema": "psi-ai-workflow-checkpoint-v1",
   "issueNumber": 4,
-  "recordedAtUtc": "2026-12-17T23:39:30.249Z",
-  "phase": "baseline_prevalidation",
+  "recordedAtUtc": "2026-12-18T05:27:31Z",
+  "phase": "protocol_implemented_pending_tests",
   "outcome": "partial",
   "baseHead": "8ab8fd32a025d9f792705148b7893a75600ba9fc",
   "testedCommit": "a3458a816d07fd1e2d2ba3d8c720f8c2efc21225",
@@ -46,8 +46,9 @@
   },
   "gates": {
     "backgroundIssue3": {
-      "status": "pending",
-      "valid": false
+      "status": "validated",
+      "valid": true,
+      "report": "https://github.com/atelierolah-droid/psi/issues/3#issuecomment-7825745515"
     },
     "workflowIssue4": {
       "status": "partial",
@@ -65,11 +66,22 @@
     "schedule": "hourly",
     "paidApiPurchased": false
   },
-  "nextStep": "Implement persistent collaboration protocol for messages, artifacts, stage dependencies, idempotent resume and coordinator review, then test on this branch. Read actual Actions, issue #3 and issue #4 before advancement; continue without duplicate prevalidation. Do not mark the workflow fully validated or start research #5 until gates pass.",
+  "nextStep": "Read collaboration workflow logs, harden schema and review gates, integrate UI, then run real pilot only if delegation is available.",
   "unverified": [
-    "Hourly scheduled background execution",
     "Persistent workflow implementation and multi-session resumption",
     "Publication/live Pages view",
     "Extended research results"
-  ]
+  ],
+  "protocol": {
+    "commit": "db7d2cf56bbc7430d4d6eeba9b8cbd54939ea123",
+    "testsCommit": "fbedbd9a84a0b4694d2527adc271c437f356bd1b",
+    "workflowCommit": "1c797d58aca511c4f93562fde17f1d46d0dac412",
+    "independentAgentsCompleted": 0,
+    "mode": "sequential",
+    "testStatus": "pending",
+    "limitations": [
+      "Ledger is not an agent launcher",
+      "Real multi-session pilot and UI integration pending"
+    ]
+  }
 }
