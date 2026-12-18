@@ -1,8 +1,8 @@
 {
   "schema": "psi-ai-workflow-checkpoint-v1",
   "issueNumber": 4,
-  "recordedAtUtc": "2026-12-18T05:27:31Z",
-  "phase": "protocol_implemented_pending_tests",
+  "recordedAtUtc": "2026-12-18T06:27:31Z",
+  "phase": "protocol_mock_tests_passed",
   "outcome": "partial",
   "baseHead": "8ab8fd32a025d9f792705148b7893a75600ba9fc",
   "testedCommit": "a3458a816d07fd1e2d2ba3d8c720f8c2efc21225",
@@ -66,7 +66,7 @@
     "schedule": "hourly",
     "paidApiPurchased": false
   },
-  "nextStep": "Read collaboration workflow logs, harden schema and review gates, integrate UI, then run real pilot only if delegation is available.",
+  "nextStep": "Integrate read-only checkpoint UI and test invalid/stale data; harden review gates. Real delegated pilot remains pending; no delegation tool available in this run.",
   "unverified": [
     "Persistent workflow implementation and multi-session resumption",
     "Publication/live Pages view",
@@ -78,10 +78,20 @@
     "workflowCommit": "1c797d58aca511c4f93562fde17f1d46d0dac412",
     "independentAgentsCompleted": 0,
     "mode": "sequential",
-    "testStatus": "pending",
+    "testStatus": "passed",
     "limitations": [
       "Ledger is not an agent launcher",
-      "Real multi-session pilot and UI integration pending"
-    ]
+      "Real multi-session pilot and UI integration pending",
+      "No delegation tool available in 2026-12-18T06:27Z run"
+    ],
+    "testEvidence": {
+      "runId": 50232459150,
+      "jobId": 154925500595,
+      "commit": "1c797d58aca511c4f93562fde17f1d46d0dac412",
+      "passed": 5,
+      "failed": 0,
+      "logsRead": true,
+      "scope": "mock software tests only"
+    }
   }
 }
