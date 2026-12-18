@@ -1,0 +1,10 @@
+name: Psi collaboration protocol
+on:
+  push:
+    branches: [psi-ai-workflow]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/ai-collaboration.cjs
