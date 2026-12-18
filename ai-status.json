@@ -1,15 +1,15 @@
 {
   "schema": "psi-ai-status-v1",
-  "lastRunUtc": "2026-12-17T23:21:28.277Z",
-  "issueNumber": 2,
-  "issueUrl": "https://github.com/atelierolah-droid/psi/issues/2",
+  "lastRunUtc": "2026-12-18T00:27:30Z",
+  "issueNumber": 3,
+  "issueUrl": "https://github.com/atelierolah-droid/psi/issues/3",
   "outcome": "completed",
   "rolesConfigured": 60,
   "rolesExecuted": 1,
   "independentAgentsCompleted": 0,
   "mode": "sequential",
-  "executionSource": "manual_trigger_inline",
-  "scheduledBackgroundValidated": false,
-  "summary": "Validare coadă la cerere, executată în conversație: raportul pilot cu 6 agenți distincti finalizați a fost citit și verificat. 0 agenți noi. Execuția orară în fundal nu este confirmată.",
-  "reportCommentUrl": "https://github.com/atelierolah-droid/psi/issues/2#issuecomment-7824358746"
+  "executionSource": "scheduled_background",
+  "scheduledBackgroundValidated": true,
+  "summary": "Execuția programată a citit coada, a verificat pilotul cu șase roluri finalizate și raportul inline #2, a scris și recitit raportul #3. Zero subagenți noi. Colaborarea persistentă #4 rămâne de validat.",
+  "reportCommentUrl": "https://github.com/atelierolah-droid/psi/issues/3#issuecomment-7825745515"
 }
